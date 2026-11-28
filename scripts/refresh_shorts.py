@@ -50,6 +50,18 @@ STRONG = re.compile(
 )
 FORBIDDEN = re.compile(r"roautomation\.dev|\/c\/ASD", re.I)
 BRAND_QUERIES = ("superbullet", "roautomation")
+BRANDS = {"superbullet", "roautomation", "both"}
+FEATURE_TITLE = "Superbullet AI x RoAutomation AI"
+# The homepage reads this list. There is no Roblox row.
+SECTIONS = [
+    {"id": "superbullet", "title": "Superbullet AI", "brand": "superbullet", "group": "ugc"},
+    {"id": "roautomation", "title": "RoAutomation AI", "brand": "roautomation", "group": "ugc"},
+    {"id": "streamers", "title": "Streamers", "channel_ids": ["daily-stream-cutz", "clipz-masturrz"]},
+    {"id": "podcasts", "title": "Podcasts", "channel_ids": ["podcast-masters"]},
+    {"id": "movies", "title": "Movies & Gaming", "channel_ids": ["box-office-clips"]},
+    {"id": "business", "title": "Business", "channel_ids": ["cashcutz"]},
+    {"id": "grail", "title": "Grail Quest PH", "channel_ids": ["grail-quest-ph"]},
+]
 
 CHANNELS = [
     {
@@ -61,6 +73,9 @@ CHANNELS = [
         "niche": "Roblox",
         "socials": [],
         "pinned": ["97FHux6xDVA"],
+        # These channels feed the brand rows only. Unbranded uploads are not stored,
+        # so a general Roblox row cannot be rebuilt from this file.
+        "ugc_only": True,
     },
     {
         "id": "robloxmemers",
@@ -71,6 +86,7 @@ CHANNELS = [
         "niche": "Roblox",
         "socials": [],
         "pinned": [],
+        "ugc_only": True,
     },
     {
         "id": "grail-quest-ph",
@@ -417,6 +433,8 @@ def collect_channel(source: dict, prior: list[dict]) -> list[dict]:
     for video_id, saved in prior_by_id.items():
         if video_id in by_id:
             continue
+        if source.get("ugc_only") and saved.get("brand") not in BRANDS:
+            continue
         try:
             scraped = scrape_short(video_id)
         except Exception as error:
@@ -440,10 +458,14 @@ def collect_channel(source: dict, prior: list[dict]) -> list[dict]:
             }
 
     if not by_id and prior:
-        print("  feed and search were empty; kept the saved rows")
-        return prior
+        if source.get("ugc_only"):
+            prior = [video for video in prior if video.get("brand") in BRANDS]
+        if prior:
+            print("  feed and search were empty; kept the saved rows")
+            return prior
 
     ordered = []
+    ugc_only = bool(source.get("ugc_only"))
     for video in by_id.values():
         title = video.get("title") or ""
         if not title or MONEY.search(title):
@@ -458,6 +480,9 @@ def collect_channel(source: dict, prior: list[dict]) -> list[dict]:
             brand = brand_of(title, video.get("description") or "")
             if brand and not confident(title, video.get("description") or ""):
                 print(f"  UNSURE {video['id']} {video['views']} {brand} | mention is only a soft CTA | {title[:90]}")
+        if ugc_only and brand not in BRANDS:
+            print(f"  left out (not brand UGC): {video['id']}")
+            continue
         ordered.append(public_video(video, brand))
     ordered.sort(key=lambda video: (video["views"], video.get("published") or ""), reverse=True)
     return ordered
@@ -486,7 +511,13 @@ def main() -> None:
         branded = [video for video in shown if video.get("brand")]
         print(f"  {len(videos)} stored, {len(shown)} at {MIN_VIEWS}+ views, {len(branded)} branded")
 
-    payload = {"updated": date.today().isoformat(), "min_views": MIN_VIEWS, "channels": channels}
+    payload = {
+        "updated": date.today().isoformat(),
+        "min_views": MIN_VIEWS,
+        "feature_title": FEATURE_TITLE,
+        "sections": SECTIONS,
+        "channels": channels,
+    }
     encoded = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     if FORBIDDEN.search(encoded):
         raise SystemExit("Refusing to write shorts.json because it contains a blocked affiliate URL")

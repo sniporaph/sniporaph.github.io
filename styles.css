@@ -377,6 +377,17 @@ section { padding: 3.2rem 0; }
 
 .reel-sections { display: grid; gap: 2.4rem; }
 
+.reel-feature {
+  display: grid;
+  gap: 1.7rem;
+  padding: 1.2rem 1rem 1.35rem;
+  border-radius: 24px;
+  border: 1px solid rgba(223, 163, 25, 0.5);
+  background:
+    radial-gradient(720px 240px at 0% 0%, rgba(223, 163, 25, 0.18), transparent 62%),
+    rgba(11, 26, 56, 0.78);
+}
+
 .reel-section { min-width: 0; }
 
 .reel-head h3 {
@@ -388,7 +399,10 @@ section { padding: 3.2rem 0; }
   line-height: 0.95;
 }
 
-.reel-section.is-ugc .reel-head h3 { color: var(--gold); }
+.reel-section.is-ugc .reel-head h3 {
+  color: var(--gold);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+}
 
 .reel-links {
   display: flex;

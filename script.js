@@ -17,8 +17,8 @@
     both: "Superbullet AI · RoAutomation AI"
   };
   var SECTIONS = [
-    { id: "roblox", title: "Roblox", channelIds: ["masterclipper", "robloxmemers"] },
-    { id: "ugc", title: "Superbullet AI x RoAutomation AI", ugc: true },
+    { id: "superbullet", title: "Superbullet AI", brand: "superbullet", group: "ugc" },
+    { id: "roautomation", title: "RoAutomation AI", brand: "roautomation", group: "ugc" },
     { id: "streamers", title: "Streamers", channelIds: ["daily-stream-cutz", "clipz-masturrz"] },
     { id: "podcasts", title: "Podcasts", channelIds: ["podcast-masters"] },
     { id: "movies", title: "Movies & Gaming", channelIds: ["box-office-clips"] },
@@ -61,15 +61,22 @@
     return String(b.video.published || "").localeCompare(String(a.video.published || ""));
   }
 
+  function brandMatch(section, video) {
+    if (!section.brand) return false;
+    if (video.brand === "both") return section.brand === "superbullet" || section.brand === "roautomation";
+    return video.brand === section.brand;
+  }
+
   function clipsFor(section) {
     var items = [];
     var seen = {};
+    var channelIds = section.channelIds || section.channel_ids || [];
     channels.forEach(function (channel) {
-      var inGroup = section.channelIds && section.channelIds.indexOf(channel.id) !== -1;
+      var inGroup = channelIds.indexOf(channel.id) !== -1;
       (channel.videos || []).forEach(function (video) {
         if (!eligible(video) || seen[video.id]) return;
-        if (section.ugc) {
-          if (!BRAND_LABEL[video.brand]) return;
+        if (section.brand) {
+          if (!brandMatch(section, video)) return;
         } else if (!inGroup) {
           return;
         }
@@ -295,7 +302,7 @@
 
   function renderSection(section, items, sectionIndex) {
     var block = document.createElement("section");
-    block.className = "reel-section" + (section.ugc ? " is-ugc" : "");
+    block.className = "reel-section" + (section.group === "ugc" ? " is-ugc" : "");
     block.id = "reel-" + section.id;
     var head = document.createElement("div");
     head.className = "reel-head";
@@ -333,17 +340,40 @@
     return block;
   }
 
-  function renderSections() {
+  function activeSections(data) {
+    var list = (data && Array.isArray(data.sections) && data.sections.length) ? data.sections : SECTIONS;
+    return list.filter(function (section) {
+      return section && section.id && section.id !== "roblox" && section.title !== "Roblox";
+    }).map(function (section) {
+      section.channelIds = section.channelIds || section.channel_ids || [];
+      return section;
+    });
+  }
+
+  function renderSections(data) {
     if (!sectionsRoot) return;
     sectionsRoot.textContent = "";
     sectionsRoot.className = "reel-sections";
+    var feature = document.createElement("div");
+    feature.className = "reel-feature";
     var shown = 0;
-    SECTIONS.forEach(function (section) {
+    var featureCount = 0;
+    activeSections(data).forEach(function (section) {
       var items = clipsFor(section);
       if (!items.length) return;
-      sectionsRoot.appendChild(renderSection(section, items, shown));
+      var block = renderSection(section, items, shown);
+      if (section.group === "ugc") {
+        feature.appendChild(block);
+        featureCount += 1;
+      } else if (featureCount && !feature.parentNode) {
+        sectionsRoot.appendChild(feature);
+        sectionsRoot.appendChild(block);
+      } else {
+        sectionsRoot.appendChild(block);
+      }
       shown += 1;
     });
+    if (featureCount && !feature.parentNode) sectionsRoot.insertBefore(feature, sectionsRoot.firstChild);
     if (!shown) {
       sectionsRoot.textContent = "No Shorts with 1,000 or more views yet.";
     }
@@ -365,7 +395,7 @@
       .then(function (data) {
         channels = (data && data.channels) || [];
         if (typeof data.min_views === "number") minViews = data.min_views;
-        renderSections();
+        renderSections(data);
       })
       .catch(function () {
         sectionsRoot.textContent = "Shorts could not be loaded from data/shorts.json.";

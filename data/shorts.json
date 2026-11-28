@@ -12,18 +12,6 @@
       "socials": [],
       "videos": [
         {
-          "id": "e5MdQU4XwX4",
-          "title": "Grow A Garden Roblox New Crafter Seed Hacks!! #growagarden #roblox #sunflower #playerhunt #adoptme",
-          "published": "2025-06-15",
-          "views": 27003
-        },
-        {
-          "id": "VbIsZxEhCsI",
-          "title": "Best Fruit in Grow A Garden!  #growagarden #roblox #sunflowerland #sunflower",
-          "published": "2025-06-18",
-          "views": 22647
-        },
-        {
           "id": "MW4xhPnW6qs",
           "title": "How I made angry Luffy and hit Lucci flying in Roblox🔥 #gaming",
           "published": "2026-11-23",
@@ -189,95 +177,11 @@
       "socials": [],
       "videos": [
         {
-          "id": "7zV2PPAJ9NE",
-          "title": "Sharingan to Rinne Sharingan in +1 Anime Eyes #roblox #roblox #robloxanime #gaming #robloxgames",
-          "published": "2026-11-12",
-          "views": 1850
-        },
-        {
-          "id": "7R2z_VBQf28",
-          "title": "This Roblox Anime Game Gives You Gravity Powers 🌙 World of Stands",
-          "published": "2026-11-15",
-          "views": 1633
-        },
-        {
-          "id": "0IG4mVZIm80",
-          "title": "This game let's you ride a dragon. Minerscave is the game #roblox",
-          "published": "2026-11-07",
-          "views": 1466
-        },
-        {
-          "id": "_284OtNhYg4",
-          "title": "Are you taking an egg? Minerscave is the game #roblox",
-          "published": "2026-11-08",
-          "views": 1349
-        },
-        {
-          "id": "GtMFPU85EjA",
-          "title": "GTA6 of roblox is insane! #gaming",
-          "published": "2026-11-22",
-          "views": 1317
-        },
-        {
-          "id": "Fj9HkrypJ1c",
-          "title": "Aura Farming in Roblox Hits Different 🔥 +1 Anime Eyes #shorts",
-          "published": "2026-11-11",
-          "views": 1269
-        },
-        {
-          "id": "iw9P8OlePBA",
-          "title": "Miami Crime RP is like GTA 6 on Roblox #gaming",
-          "published": "2026-11-21",
-          "views": 1183
-        },
-        {
-          "id": "KkmDA7qBDxY",
-          "title": "This Roblox Anime Boss Has 13,000 HP 😱 (Survive the Horde) #roblox",
-          "published": "2026-11-03",
-          "views": 1166
-        },
-        {
-          "id": "OFXF1l4zkY4",
-          "title": "Why Is Nobody Talking About This Roblox Anime Zombie Game? 🧟 Survive the Horde",
-          "published": "2026-10-29",
-          "views": 1164
-        },
-        {
-          "id": "9GJViSnV78g",
-          "title": "1 vs 6 Enemies With a Knight Stand ⚔️ World of Stands",
-          "published": "2026-11-16",
-          "views": 1140
-        },
-        {
-          "id": "7JYRBX4v5Zw",
-          "title": "Where to Find a Gargantuan in Pet Sim 99 🤫 (Roblox)",
-          "published": "2026-11-10",
-          "views": 1100
-        },
-        {
-          "id": "J87NDKKGLL8",
-          "title": "Do this to get a free DARK STAR KAI without Robux in +1 Anime Eyes #roblox",
-          "published": "2026-11-13",
-          "views": 324
-        },
-        {
-          "id": "1LsLH048rjA",
-          "title": "Can This Streak Hit FRENZY? Horde Survival Day 2 (Survive the Horde, Roblox)",
-          "published": "2026-10-30",
-          "views": 178
-        },
-        {
           "id": "1AQqg2wiMfE",
           "title": "Peak Zoro Annoyed by Huss Huss Huss Kid Sanji #roblox",
           "published": "2026-11-27",
           "views": 109,
           "brand": "roautomation"
-        },
-        {
-          "id": "vv54FJCA474",
-          "title": "The Secret Minecraft Casino (No Mods Needed) 🤫🎰",
-          "published": "2026-11-14",
-          "views": 11
         }
       ]
     },
@@ -770,6 +674,57 @@
           "published": "2026-11-27",
           "views": 0
         }
+      ]
+    }
+  ],
+  "feature_title": "Superbullet AI x RoAutomation AI",
+  "sections": [
+    {
+      "id": "superbullet",
+      "title": "Superbullet AI",
+      "brand": "superbullet",
+      "group": "ugc"
+    },
+    {
+      "id": "roautomation",
+      "title": "RoAutomation AI",
+      "brand": "roautomation",
+      "group": "ugc"
+    },
+    {
+      "id": "streamers",
+      "title": "Streamers",
+      "channel_ids": [
+        "daily-stream-cutz",
+        "clipz-masturrz"
+      ]
+    },
+    {
+      "id": "podcasts",
+      "title": "Podcasts",
+      "channel_ids": [
+        "podcast-masters"
+      ]
+    },
+    {
+      "id": "movies",
+      "title": "Movies & Gaming",
+      "channel_ids": [
+        "box-office-clips"
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Business",
+      "channel_ids": [
+        "cashcutz"
+      ]
+    },
+    {
+      "id": "grail",
+      "title": "Grail Quest PH",
+      "channel_ids": [
+        "grail-quest-ph"
       ]
     }
   ]
