@@ -4,15 +4,10 @@
 
   var nav = document.getElementById("site-nav");
   var navCheck = document.getElementById("nav-check");
-  var filters = document.getElementById("channel-filters");
-  var reel = document.getElementById("reel");
-  var meta = document.getElementById("channel-meta");
-  var prev = document.getElementById("reel-prev");
-  var next = document.getElementById("reel-next");
-  var active = "all";
+  var sectionsRoot = document.getElementById("reel-sections");
   var channels = [];
   var minViews = 1000;
-  var drag = { pointer: null, x: 0, left: 0, moved: false };
+  var drag = { reel: null, pointer: null, x: 0, left: 0, moved: false };
   var suppressClick = false;
 
   var MONEY = /\$|£|€|\bcpms?\b|\bpayouts?\b|\bearnings\b|\bincome\b|content rewards/i;
@@ -21,6 +16,15 @@
     roautomation: "RoAutomation AI",
     both: "Superbullet AI · RoAutomation AI"
   };
+  var SECTIONS = [
+    { id: "roblox", title: "Roblox", channelIds: ["masterclipper", "robloxmemers"] },
+    { id: "ugc", title: "Superbullet AI x RoAutomation AI", ugc: true },
+    { id: "streamers", title: "Streamers", channelIds: ["daily-stream-cutz", "clipz-masturrz"] },
+    { id: "podcasts", title: "Podcasts", channelIds: ["podcast-masters"] },
+    { id: "movies", title: "Movies & Gaming", channelIds: ["box-office-clips"] },
+    { id: "business", title: "Business", channelIds: ["cashcutz"] },
+    { id: "grail", title: "Grail Quest PH", channelIds: ["grail-quest-ph"] }
+  ];
 
   function onScroll() {
     if (!nav) return;
@@ -52,62 +56,87 @@
       && !MONEY.test(video.title);
   }
 
-  function pool() {
+  function byViews(a, b) {
+    if (b.video.views !== a.video.views) return b.video.views - a.video.views;
+    return String(b.video.published || "").localeCompare(String(a.video.published || ""));
+  }
+
+  function clipsFor(section) {
     var items = [];
     var seen = {};
     channels.forEach(function (channel) {
+      var inGroup = section.channelIds && section.channelIds.indexOf(channel.id) !== -1;
       (channel.videos || []).forEach(function (video) {
         if (!eligible(video) || seen[video.id]) return;
-        if (active === "ugc") {
+        if (section.ugc) {
           if (!BRAND_LABEL[video.brand]) return;
-        } else if (active !== "all" && channel.id !== active) {
+        } else if (!inGroup) {
           return;
         }
         seen[video.id] = true;
         items.push({ channel: channel, video: video });
       });
     });
-    items.sort(function (a, b) {
-      if (b.video.views !== a.video.views) return b.video.views - a.video.views;
-      return String(b.video.published || "").localeCompare(String(a.video.published || ""));
-    });
+    items.sort(byViews);
     return items;
   }
 
-  function renderMeta(count) {
-    if (!meta) return;
-    meta.textContent = "";
-    var line = document.createElement("span");
-    if (active === "ugc") {
-      line.textContent = count + (count === 1 ? " Short" : " Shorts") + " made for Superbullet AI and RoAutomation AI, with 1,000 or more views, highest first.";
-      meta.appendChild(line);
-      return;
-    }
-    if (active === "all") {
-      line.textContent = count + (count === 1 ? " Short" : " Shorts") + " with 1,000 or more views, highest first, across every channel.";
-      meta.appendChild(line);
-      return;
-    }
-    var channel = channels.filter(function (item) { return item.id === active; })[0];
-    if (!channel) return;
-    var bits = [channel.niche, channel.handle].filter(Boolean);
-    line.textContent = count + (count === 1 ? " Short" : " Shorts") + " · " + bits.join(" · ") + " · sorted by views · ";
-    meta.appendChild(line);
+  function uniqueChannels(items, preferredIds) {
+    var found = [];
+    var seen = {};
+    items.forEach(function (item) {
+      if (seen[item.channel.id]) return;
+      seen[item.channel.id] = true;
+      found.push(item.channel);
+    });
+    if (!preferredIds) return found;
+    found.sort(function (a, b) {
+      return preferredIds.indexOf(a.id) - preferredIds.indexOf(b.id);
+    });
+    return found;
+  }
+
+  function externalLink(href, text) {
     var link = document.createElement("a");
-    link.href = channel.url;
+    link.href = href;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "YouTube channel";
-    meta.appendChild(link);
-    (channel.socials || []).forEach(function (social) {
-      meta.appendChild(document.createTextNode(" · "));
-      var socialLink = document.createElement("a");
-      socialLink.href = social.url;
-      socialLink.target = "_blank";
-      socialLink.rel = "noopener noreferrer";
-      socialLink.textContent = social.label + " " + social.handle;
-      meta.appendChild(socialLink);
+    link.textContent = text;
+    return link;
+  }
+
+  function fillChannelLinks(container, list) {
+    list.forEach(function (channel, index) {
+      if (index) container.appendChild(document.createTextNode(" · "));
+      container.appendChild(externalLink(channel.url, channel.name));
+      (channel.socials || []).forEach(function (social) {
+        container.appendChild(document.createTextNode(" · "));
+        container.appendChild(externalLink(social.url, social.label + " " + social.handle));
+      });
     });
+  }
+
+  function arrowButton(direction) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "reel-arrow " + direction;
+    button.setAttribute("aria-label", direction === "prev" ? "Previous clips" : "Next clips");
+    button.disabled = true;
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "22");
+    svg.setAttribute("height", "22");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", direction === "prev" ? "M14.5 5.5 8 12l6.5 6.5" : "M9.5 5.5 16 12l-6.5 6.5");
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "2");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("stroke-linejoin", "round");
+    svg.appendChild(path);
+    button.appendChild(svg);
+    return button;
   }
 
   function loadEmbed(frame, autoplay) {
@@ -127,107 +156,71 @@
     frame.appendChild(iframe);
   }
 
-  function renderReel() {
-    if (!reel) return;
-    reel.textContent = "";
-    var items = pool();
-    renderMeta(items.length);
-    items.forEach(function (item, index) {
-      var video = item.video;
-      var card = document.createElement("article");
-      card.className = "clip";
-      card.dataset.brand = video.brand || "";
-      var frame = document.createElement("div");
-      frame.className = "clip-frame";
-      frame.dataset.id = video.id;
-      frame.dataset.title = video.title;
+  function makeCard(item, eager) {
+    var video = item.video;
+    var card = document.createElement("article");
+    card.className = "clip";
+    card.dataset.brand = video.brand || "";
+    var frame = document.createElement("div");
+    frame.className = "clip-frame";
+    frame.dataset.id = video.id;
+    frame.dataset.title = video.title;
 
-      var poster = document.createElement("button");
-      poster.type = "button";
-      poster.className = "clip-poster";
-      poster.setAttribute("aria-label", "Play " + video.title + ", " + formatViews(video.views));
-      var img = document.createElement("img");
-      img.alt = "";
-      img.width = 405;
-      img.height = 720;
-      img.decoding = "async";
-      img.draggable = false;
-      img.loading = index < 3 ? "eager" : "lazy";
-      img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/hqdefault.jpg";
-      var play = document.createElement("span");
-      play.className = "play";
-      play.setAttribute("aria-hidden", "true");
-      poster.appendChild(img);
-      poster.appendChild(play);
-      poster.addEventListener("click", function () {
-        if (suppressClick) return;
-        loadEmbed(frame, true);
-      });
-
-      var ratio = document.createElement("span");
-      ratio.className = "ratio";
-      ratio.textContent = "9:16";
-      var views = document.createElement("p");
-      views.className = "clip-views";
-      views.textContent = formatViews(video.views);
-      frame.appendChild(poster);
-      frame.appendChild(ratio);
-      frame.appendChild(views);
-
-      var title = document.createElement("span");
-      title.className = "clip-title";
-      title.textContent = video.title;
-      var channel = document.createElement("span");
-      channel.className = "clip-channel";
-      channel.textContent = item.channel.name;
-      card.appendChild(frame);
-      card.appendChild(title);
-      card.appendChild(channel);
-      var count = document.createElement("p");
-      count.className = "clip-count";
-      count.textContent = formatViews(video.views);
-      card.appendChild(count);
-      if (BRAND_LABEL[video.brand]) {
-        var brand = document.createElement("span");
-        brand.className = "clip-brand";
-        brand.textContent = BRAND_LABEL[video.brand];
-        card.appendChild(brand);
-      }
-      reel.appendChild(card);
+    var poster = document.createElement("button");
+    poster.type = "button";
+    poster.className = "clip-poster";
+    poster.setAttribute("aria-label", "Play " + video.title + ", " + formatViews(video.views));
+    var img = document.createElement("img");
+    img.alt = "";
+    img.width = 405;
+    img.height = 720;
+    img.decoding = "async";
+    img.draggable = false;
+    img.loading = eager ? "eager" : "lazy";
+    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/hqdefault.jpg";
+    var play = document.createElement("span");
+    play.className = "play";
+    play.setAttribute("aria-hidden", "true");
+    poster.appendChild(img);
+    poster.appendChild(play);
+    poster.addEventListener("click", function () {
+      if (suppressClick) return;
+      loadEmbed(frame, true);
     });
-    if (!items.length) {
-      reel.textContent = active === "ugc"
-        ? "No Superbullet AI or RoAutomation AI Shorts with 1,000 or more views yet."
-        : "No Shorts with 1,000 or more views in this view yet.";
+
+    var ratio = document.createElement("span");
+    ratio.className = "ratio";
+    ratio.textContent = "9:16";
+    var views = document.createElement("p");
+    views.className = "clip-views";
+    views.textContent = formatViews(video.views);
+    frame.appendChild(poster);
+    frame.appendChild(ratio);
+    frame.appendChild(views);
+
+    var title = document.createElement("span");
+    title.className = "clip-title";
+    title.textContent = video.title;
+    var channel = document.createElement("span");
+    channel.className = "clip-channel";
+    channel.textContent = item.channel.name;
+    var count = document.createElement("p");
+    count.className = "clip-count";
+    count.textContent = formatViews(video.views);
+    card.appendChild(frame);
+    card.appendChild(title);
+    card.appendChild(channel);
+    card.appendChild(count);
+    if (BRAND_LABEL[video.brand]) {
+      var brand = document.createElement("span");
+      brand.className = "clip-brand";
+      brand.textContent = BRAND_LABEL[video.brand];
+      card.appendChild(brand);
     }
-    reel.scrollLeft = 0;
-    window.requestAnimationFrame(syncArrows);
+    return card;
   }
 
-  function renderFilters() {
-    if (!filters) return;
-    filters.textContent = "";
-    var options = [{ id: "all", name: "All" }, { id: "ugc", name: "Superbullet AI x RoAutomation AI", ugc: true }];
-    channels.forEach(function (channel) {
-      options.push({ id: channel.id, name: channel.name });
-    });
-    options.forEach(function (option) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "filter" + (option.ugc ? " filter-ugc" : "") + (option.id === active ? " is-on" : "");
-      button.setAttribute("role", "tab");
-      button.setAttribute("aria-selected", option.id === active ? "true" : "false");
-      button.textContent = option.name;
-      button.addEventListener("click", function () {
-        active = option.id;
-        renderFilters();
-        renderReel();
-      });
-      filters.appendChild(button);
-    });
-  }
-
-  function cardStep() {
+  function cardStep(reel) {
     var card = reel.querySelector(".clip");
     if (!card) return Math.min(reel.clientWidth * 0.7, 240);
     var styles = window.getComputedStyle(reel);
@@ -235,35 +228,44 @@
     return card.getBoundingClientRect().width + gap;
   }
 
-  function syncArrows() {
-    if (!reel || !prev || !next) return;
-    var max = reel.scrollWidth - reel.clientWidth;
-    var idle = max <= 4;
-    prev.disabled = idle || reel.scrollLeft <= 4;
-    next.disabled = idle || reel.scrollLeft >= max - 4;
-  }
+  function bindCarousel(wrap) {
+    var reel = wrap.querySelector(".reel");
+    var prev = wrap.querySelector(".reel-arrow.prev");
+    var next = wrap.querySelector(".reel-arrow.next");
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (reel) {
-    reel.addEventListener("scroll", syncArrows, { passive: true });
-    window.addEventListener("resize", syncArrows);
+    function sync() {
+      var max = reel.scrollWidth - reel.clientWidth;
+      var idle = max <= 4;
+      prev.disabled = idle || reel.scrollLeft <= 4;
+      next.disabled = idle || reel.scrollLeft >= max - 4;
+    }
+
+    function scrollByCard(direction) {
+      reel.scrollBy({
+        left: direction * cardStep(reel),
+        behavior: motion.matches ? "auto" : "smooth"
+      });
+    }
+
+    reel.addEventListener("scroll", sync, { passive: true });
     reel.addEventListener("keydown", function (event) {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       event.preventDefault();
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      reel.scrollBy({
-        left: (event.key === "ArrowRight" ? 1 : -1) * cardStep(),
-        behavior: reduce ? "auto" : "smooth"
-      });
+      scrollByCard(event.key === "ArrowRight" ? 1 : -1);
     });
+    prev.addEventListener("click", function () { scrollByCard(-1); });
+    next.addEventListener("click", function () { scrollByCard(1); });
     reel.addEventListener("pointerdown", function (event) {
       if (event.pointerType === "touch" || event.button !== 0) return;
+      drag.reel = reel;
       drag.pointer = event.pointerId;
       drag.x = event.clientX;
       drag.left = reel.scrollLeft;
       drag.moved = false;
     });
     reel.addEventListener("pointermove", function (event) {
-      if (drag.pointer !== event.pointerId) return;
+      if (drag.reel !== reel || drag.pointer !== event.pointerId) return;
       var dx = event.clientX - drag.x;
       if (!drag.moved && Math.abs(dx) < 8) return;
       drag.moved = true;
@@ -272,8 +274,9 @@
       reel.scrollLeft = drag.left - dx;
     });
     function endDrag(event) {
-      if (drag.pointer !== event.pointerId) return;
+      if (drag.reel !== reel || drag.pointer !== event.pointerId) return;
       if (drag.moved) suppressClick = true;
+      drag.reel = null;
       drag.pointer = null;
       drag.moved = false;
       reel.classList.remove("is-dragging");
@@ -286,15 +289,74 @@
       event.stopPropagation();
       suppressClick = false;
     }, true);
-    if (prev) prev.addEventListener("click", function () {
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      reel.scrollBy({ left: -cardStep(), behavior: reduce ? "auto" : "smooth" });
-    });
-    if (next) next.addEventListener("click", function () {
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      reel.scrollBy({ left: cardStep(), behavior: reduce ? "auto" : "smooth" });
-    });
+    wrap._sync = sync;
+    window.requestAnimationFrame(sync);
+  }
 
+  function renderSection(section, items, sectionIndex) {
+    var block = document.createElement("section");
+    block.className = "reel-section" + (section.ugc ? " is-ugc" : "");
+    block.id = "reel-" + section.id;
+    var head = document.createElement("div");
+    head.className = "reel-head";
+    var heading = document.createElement("h3");
+    heading.textContent = section.title;
+    var links = document.createElement("p");
+    links.className = "reel-links";
+    var linked = uniqueChannels(items, section.channelIds);
+    fillChannelLinks(links, linked);
+    var count = document.createElement("span");
+    count.textContent = " · " + items.length + (items.length === 1 ? " Short" : " Shorts");
+    links.appendChild(count);
+    head.appendChild(heading);
+    head.appendChild(links);
+
+    var wrap = document.createElement("div");
+    wrap.className = "reel-wrap";
+    var prev = arrowButton("prev");
+    var next = arrowButton("next");
+    var reel = document.createElement("div");
+    reel.className = "reel";
+    reel.tabIndex = 0;
+    reel.setAttribute("role", "region");
+    reel.setAttribute("aria-roledescription", "carousel");
+    reel.setAttribute("aria-label", section.title);
+    items.forEach(function (item, index) {
+      reel.appendChild(makeCard(item, sectionIndex === 0 && index < 3));
+    });
+    wrap.appendChild(prev);
+    wrap.appendChild(reel);
+    wrap.appendChild(next);
+    block.appendChild(head);
+    block.appendChild(wrap);
+    bindCarousel(wrap);
+    return block;
+  }
+
+  function renderSections() {
+    if (!sectionsRoot) return;
+    sectionsRoot.textContent = "";
+    sectionsRoot.className = "reel-sections";
+    var shown = 0;
+    SECTIONS.forEach(function (section) {
+      var items = clipsFor(section);
+      if (!items.length) return;
+      sectionsRoot.appendChild(renderSection(section, items, shown));
+      shown += 1;
+    });
+    if (!shown) {
+      sectionsRoot.textContent = "No Shorts with 1,000 or more views yet.";
+    }
+  }
+
+  window.addEventListener("resize", function () {
+    if (!sectionsRoot) return;
+    sectionsRoot.querySelectorAll(".reel-wrap").forEach(function (wrap) {
+      if (wrap._sync) wrap._sync();
+    });
+  });
+
+  if (sectionsRoot) {
     fetch("data/shorts.json")
       .then(function (response) {
         if (!response.ok) throw new Error("missing");
@@ -303,11 +365,10 @@
       .then(function (data) {
         channels = (data && data.channels) || [];
         if (typeof data.min_views === "number") minViews = data.min_views;
-        renderFilters();
-        renderReel();
+        renderSections();
       })
       .catch(function () {
-        reel.textContent = "Shorts could not be loaded from data/shorts.json.";
+        sectionsRoot.textContent = "Shorts could not be loaded from data/shorts.json.";
       });
   }
 
