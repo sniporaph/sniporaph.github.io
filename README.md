@@ -1,6 +1,6 @@
-# Snipora
+# BloxAI Clips
 
-One-page portfolio for Snipora, a short-form clipping brand. Plain HTML, CSS, and JS. No build step. GitHub Pages serves `index.html` from the root of `main`.
+Portfolio and services site for BloxAI Clips, an AI-powered Roblox cinematic and clipping studio. Plain HTML, CSS, and JS. No build step. GitHub Pages serves `index.html` from the root of `main`.
 
 ## Enable GitHub Pages
 
@@ -11,8 +11,8 @@ If the site is not on yet:
 3. Select branch **main** and folder **/ (root)**.
 4. Save.
 
-Channel stats load from `data/channels.json`. Logos live in `assets/`.
+The homepage, styles, and script are static files in the repo root. The blog is generated from `blog/posts/` with `python3 blog/build.py`. Logos and the banner live in `assets/`.
 
 Contact: sniporaph@gmail.com
 
-The Main YouTube (Collectibles) entry stays anonymous. Do not add a public name, handle, or URL for that channel.
+`data/channels.json` is kept as source data and is not rendered. The Main YouTube (Collectibles) entry stays anonymous. Do not add a public name, handle, or URL for that channel.

@@ -91,11 +91,12 @@ def chrome(title: str, description: str, main: str, current: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#07081a">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch.png">
+  <meta name="theme-color" content="#01091d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/blog/blog.css">
 </head>
 <body>
@@ -103,16 +104,18 @@ def chrome(title: str, description: str, main: str, current: str) -> str:
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="/">
-        <img src="/assets/logo-wordmark-dark.svg" alt="Snipora" width="1600" height="600">
+        <img src="/assets/logo-icon.jpg" alt="" width="768" height="768">
+        <span class="mark" aria-hidden="true">BloxAI<span class="us">_</span><span class="cl">Clips</span></span>
+        <span class="sr-only">BloxAI Clips</span>
       </a>
       <nav class="links" aria-label="Page">
         <a href="/">Home</a>
-        <a href="/#channels">Channels</a>
-        <a href="/#work">Top Clips</a>
+        <a href="/#work">Work</a>
+        <a href="/#offer">Offer</a>
         <a href="/blog/"{blog_current}>Blog</a>
         <a href="/#contact">Contact</a>
       </nav>
-      <a class="btn work" href="/#contact">Work with us</a>
+      <a class="btn work" href="mailto:sniporaph@gmail.com?subject=Message%20for%20BloxAI%20Clips">Message us</a>
     </div>
   </header>
   <main id="content">
@@ -120,7 +123,7 @@ def chrome(title: str, description: str, main: str, current: str) -> str:
   </main>
   <footer>
     <div class="wrap">
-      <span>Snipora. Short-form clipping for brands.</span>
+      <span>BloxAI Clips. Roblox clips made with AI.</span>
       <a href="mailto:sniporaph@gmail.com">sniporaph@gmail.com</a>
       <a href="/blog/">Blog</a>
     </div>
@@ -134,12 +137,12 @@ def cta() -> str:
     return """
     <section class="wrap">
       <div class="blog-cta">
-        <img src="/assets/icon.svg" alt="">
+        <img src="/assets/logo-icon.jpg" alt="">
         <div class="copy">
-          <strong>You film. Snipora grows it.</strong>
-          <p>Short-form clipping and editing for YouTube Shorts, Instagram Reels and TikTok.</p>
+          <strong>Roblox clips made with AI.</strong>
+          <p>We turn games, updates and creator moments into short videos built to get views.</p>
         </div>
-        <a class="btn" href="/#contact">Work with us</a>
+        <a class="btn" href="mailto:sniporaph@gmail.com?subject=Message%20for%20BloxAI%20Clips">Message us</a>
       </div>
     </section>
 """
@@ -164,8 +167,8 @@ def index_page(posts: list[dict]) -> str:
     main = f"""
     <section class="page">
       <div class="wrap">
-        <h1>Snipora <span class="grad">Blog</span></h1>
-        <p class="lede">Clipping tips, case studies and growth updates.</p>
+        <h1>BloxAI <span class="grad">Clips</span></h1>
+        <p class="lede">Roblox clips made with AI. Notes on hooks, cuts, and what the studio is shipping.</p>
         <div class="chips" role="toolbar" aria-label="Filter posts">
           <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="chip" type="button" data-filter="case-study" aria-pressed="false">Case Studies</button>
@@ -181,7 +184,7 @@ def index_page(posts: list[dict]) -> str:
 {cta()}
     <script src="/blog/blog.js"></script>
 """
-    return chrome("Snipora Blog", "Clipping tips, case studies and growth updates.", main, "blog")
+    return chrome("Blog | BloxAI Clips", "Roblox clips made with AI. Notes on hooks, cuts, and what the studio is shipping.", main, "blog")
 
 
 def post_page(post: dict) -> str:
@@ -204,7 +207,7 @@ def post_page(post: dict) -> str:
     </article>
 {cta()}
 """
-    return chrome(f"{post['title']} | Snipora Blog", post["summary"], main, "blog")
+    return chrome(f"{post['title']} | BloxAI Clips", post["summary"], main, "blog")
 
 
 def main() -> None:

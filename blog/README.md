@@ -1,4 +1,4 @@
-# Snipora blog
+# BloxAI Clips blog
 
 Posts live in `blog/posts/` as Markdown. The index, `posts.json`, and each post page are generated. Do not hand-edit `blog/index.html`, `blog/posts.json`, or `blog/<slug>/index.html`.
 

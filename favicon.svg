@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><g transform="translate(6.12,-9.79)"><defs><clipPath id="ca13"><path d="M1229.00,-585.98L-169.99,1652.87L-1289.41,953.37L109.58,-1285.47Z"/></clipPath><clipPath id="cb14"><path d="M1249.99,-572.87L-149.00,1665.98L970.42,2365.47L2369.41,126.63Z"/></clipPath></defs><g clip-path="url(#ca13)"><path d="M210.00,540.00A330.00,330.00 0 1 1 870.00,540.00A330.00,330.00 0 1 1 210.00,540.00Z" fill="#FFFFFF"/><path d="M421.20,404.70Q421.20,375.00 446.88,389.93L679.32,525.07Q705.00,540.00 679.32,554.93L446.88,690.07Q421.20,705.00 421.20,675.30Z" fill="#FF6B35"/></g><g transform="translate(-6.12,9.79)"><g transform="translate(-6.12,9.79)" clip-path="url(#cb14)"><path d="M210.00,540.00A330.00,330.00 0 1 1 870.00,540.00A330.00,330.00 0 1 1 210.00,540.00Z" fill="#FFFFFF"/><path d="M421.20,404.70Q421.20,375.00 446.88,389.93L679.32,525.07Q705.00,540.00 679.32,554.93L446.88,690.07Q421.20,705.00 421.20,675.30Z" fill="#FF6B35"/></g></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#076cf3"/>
+  <path d="M26 18h12a8 8 0 0 1 0 16H34v4h8a8 8 0 0 1 0 16H26V18zm8 8h4a4 4 0 0 0 0-8h-4v8zm0 12h8a4 4 0 0 1 0 8H34v-8z" fill="#f4f7fb"/>
+  <path d="M27 28l12 8-12 8V28z" fill="#01091d"/>
+  <rect x="44" y="8" width="12" height="10" rx="2" fill="#48d036"/>
+  <rect x="46" y="46" width="12" height="10" rx="2" fill="#dfa319"/>
+</svg>
