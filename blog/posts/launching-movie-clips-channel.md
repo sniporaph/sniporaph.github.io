@@ -16,4 +16,4 @@ The first Short is up. There is no subscriber goal and no view target in this no
 
 Long movie and trailer footage gets cut into Shorts: one scene, one hook, captions on the action. Brands that want that format can start on a channel that is still early, instead of waiting for a large subscriber count.
 
-If you have footage ready, write to sniporaph@gmail.com.
+If you have footage ready, [message us on Whop](https://whop.com/snipora-534b/) or [join Discord](https://discord.gg/jRdUYtB9). Checkout is on Whop.

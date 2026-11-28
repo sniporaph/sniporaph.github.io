@@ -17,6 +17,6 @@ Channels that are still launching, with no Shorts yet, are not part of that tota
 
 ## What a brand can hand over
 
-Film the long video. Snipora cuts the Shorts, writes the hooks and captions, and posts them to YouTube Shorts, Instagram Reels and TikTok.
+Film the long video. BloxAI Clips cuts the Shorts, writes the hooks and captions, and posts them to YouTube Shorts, Instagram Reels and TikTok.
 
-You film. Snipora grows it.
+Roblox clips made with AI. We turn games, updates and creator moments into short videos built to get views.
