@@ -9,7 +9,8 @@
   --green: #48d036;
   --gold: #dfa319;
   --line: rgba(244, 247, 251, 0.12);
-  --font: Outfit, system-ui, sans-serif;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --font: "Source Sans 3", "Segoe UI", sans-serif;
   color-scheme: dark;
 }
 
@@ -82,10 +83,11 @@ a { color: inherit; }
 }
 
 .mark {
-  font-weight: 800;
-  letter-spacing: -0.045em;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--blue);
-  line-height: 0.9;
+  line-height: 0.85;
 }
 
 .mark .us { color: var(--gold); }
@@ -181,9 +183,10 @@ a { color: inherit; }
 
 .links a:not(.btn) {
   text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -198,8 +201,10 @@ a { color: inherit; }
   padding: 0.7rem 1.15rem;
   border-radius: 999px;
   text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  font-size: 1.15rem;
   border: 1px solid transparent;
 }
 
@@ -231,9 +236,10 @@ a { color: inherit; }
   padding: 0.45rem 1rem;
   background: #000;
   color: rgba(255, 255, 255, 0.72);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -259,10 +265,11 @@ a { color: inherit; }
 
 .eyebrow {
   margin: 0 0 0.7rem;
+  font-family: var(--display);
   color: var(--gold);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -270,7 +277,8 @@ a { color: inherit; }
 
 .hero h1 .mark {
   display: block;
-  font-size: clamp(2.5rem, 10vw, 4.6rem);
+  font-size: clamp(3.6rem, 12vw, 6.4rem);
+  letter-spacing: 0.03em;
 }
 
 .lede {
@@ -328,12 +336,14 @@ section { padding: 3.2rem 0; }
 .head h2,
 .offer-card h2,
 .pack-card h2,
-.closing h2 {
+.closing h2,
+.win h3 {
   margin: 0;
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  font-weight: 800;
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  font-weight: 400;
 }
 
 .head p:last-child {
@@ -414,15 +424,83 @@ section { padding: 3.2rem 0; }
 
 .clip-title {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin-top: 0.7rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
 }
+
+.clip-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.filters {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.4rem;
+}
+
+.filter {
+  flex: none;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.filter.is-on {
+  background: var(--blue);
+  border-color: transparent;
+}
+
+.channel-meta {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+}
+
+.channel-meta a { color: var(--gold); }
+
+.win-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.win {
+  padding: 1.15rem 1.15rem 1.2rem;
+  background: rgba(11, 26, 56, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.win-num {
+  margin: 0.35rem 0 0;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+.win p { margin: 0.45rem 0 0; color: var(--muted); }
+
+.win a { color: var(--gold); }
 
 .slot .slot-copy {
   position: absolute;
@@ -475,8 +553,10 @@ section { padding: 3.2rem 0; }
 .service h3,
 .steps h3 {
   margin: 0;
-  font-size: 1.15rem;
-  letter-spacing: -0.03em;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
+  font-weight: 400;
 }
 
 .service p,
@@ -510,10 +590,11 @@ section { padding: 3.2rem 0; }
 
 .price {
   margin: 0;
-  font-size: clamp(3.4rem, 10vw, 5.2rem);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.9;
+  font-family: var(--display);
+  font-size: clamp(4rem, 10vw, 5.6rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.85;
 }
 
 .per {
@@ -562,9 +643,12 @@ section { padding: 3.2rem 0; }
 }
 
 .steps li > span {
-  font-weight: 800;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.6rem;
   color: var(--blue);
-  letter-spacing: -0.04em;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 
 .steps p { margin: 0.2rem 0 0; }
@@ -678,9 +762,10 @@ footer { padding: 0.5rem 0 0; }
   margin: 0.4rem 0 0;
   padding: 0 0.4rem 0.2rem;
   overflow: hidden;
-  font-size: clamp(2.7rem, 15vw, 10.5rem);
-  font-weight: 800;
-  letter-spacing: -0.07em;
+  font-family: var(--display);
+  font-size: clamp(3.2rem, 16vw, 11rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -708,7 +793,8 @@ footer { padding: 0.5rem 0 0; }
 
 @media (min-width: 720px) {
   .service-grid,
-  .note-grid { grid-template-columns: 1fr 1fr; }
+  .note-grid,
+  .win-grid { grid-template-columns: 1fr 1fr; }
 
   .contact-rows { grid-template-columns: 1fr 1fr; }
 
@@ -718,8 +804,6 @@ footer { padding: 0.5rem 0 0; }
 }
 
 @media (min-width: 960px) {
-  .nav-toggle { display: none; }
-
   .hero-grid {
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: 2.4rem;
@@ -728,7 +812,7 @@ footer { padding: 0.5rem 0 0; }
     padding-bottom: 2rem;
   }
 
-  .hero h1 .mark { font-size: clamp(3.4rem, 5vw, 5.3rem); }
+  .hero h1 .mark { font-size: clamp(4.4rem, 5.6vw, 6.6rem); }
 
   .catalog {
     grid-template-columns: 1.45fr 0.8fr;
@@ -753,10 +837,11 @@ footer { padding: 0.5rem 0 0; }
 
   .box { padding: 2.2rem 2rem; }
 
-  .note-grid { grid-template-columns: repeat(3, 1fr); }
+  .note-grid,
+  .win-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-@media (max-width: 859px) {
+@media (max-width: 1079px) {
   .nav:has(.nav-check:checked) {
     background: #01091d;
   }

@@ -20,9 +20,9 @@
   <meta name="twitter:image" content="https://sniporaph.github.io/assets/banner.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/banner.jpg" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261128a">
+  <link rel="stylesheet" href="styles.css?v=20261128b">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -41,6 +41,7 @@
     </label>
     <nav class="links" id="site-links" aria-label="Page">
       <a href="#work">Work</a>
+      <a href="#wins">Wins</a>
       <a href="#services">Services</a>
       <a href="#offer">Offer</a>
       <a href="#pack">Pack</a>
@@ -85,65 +86,59 @@
       <div class="wrap">
         <div class="head reveal">
           <p class="eyebrow">The reel</p>
-          <h2 id="work-title">Vertical scenes, ready for a 9:16 cut</h2>
-          <p>Promo clips, anime-style fights, and creator moments. Each frame is a placeholder for an embedded vertical clip.</p>
+          <h2 id="work-title">Shorts from the channels</h2>
+          <p>Latest public YouTube Shorts, embedded 9:16. Filter by channel. Daily Stream Cutz also posts on <a href="https://www.tiktok.com/@dailystreamcutzz" rel="noopener noreferrer">TikTok @dailystreamcutzz</a> and <a href="https://www.instagram.com/streamercutsdaily" rel="noopener noreferrer">Instagram @streamercutsdaily</a>.</p>
         </div>
-        <div class="reel" tabindex="0" aria-label="Vertical clips">
-          <a class="clip reveal" href="https://www.youtube.com/shorts/S2gTmDp09i0" target="_blank" rel="noopener noreferrer">
-            <span class="clip-frame">
-              <img src="assets/thumbs/S2gTmDp09i0.jpg" alt="" width="405" height="720" loading="lazy">
-              <span class="ratio">9:16</span>
-              <span class="play" aria-hidden="true"></span>
-            </span>
-            <span class="clip-title">Naruto Baryon Mode vs Gear 5 Luffy</span>
-          </a>
-          <a class="clip reveal" href="https://www.youtube.com/shorts/EDNJdLoVdnc" target="_blank" rel="noopener noreferrer">
-            <span class="clip-frame">
-              <img src="assets/thumbs/EDNJdLoVdnc.jpg" alt="" width="405" height="720" loading="lazy">
-              <span class="ratio">9:16</span>
-              <span class="play" aria-hidden="true"></span>
-            </span>
-            <span class="clip-title">I Asked AI to Make Me Spider-Man in Roblox</span>
-          </a>
-          <a class="clip reveal" href="https://www.instagram.com/reel/Df5ZzZtzLft/" target="_blank" rel="noopener noreferrer">
-            <span class="clip-frame">
-              <img src="assets/thumbs/Df5ZzZtzLft.jpg" alt="" width="405" height="720" loading="lazy">
-              <span class="ratio">9:16</span>
-              <span class="play" aria-hidden="true"></span>
-            </span>
-            <span class="clip-title">Making Garp's Galaxy Impact in Roblox</span>
-          </a>
-          <a class="clip reveal" href="https://www.instagram.com/reel/Df3hX0MONNH/" target="_blank" rel="noopener noreferrer">
-            <span class="clip-frame">
-              <img src="assets/thumbs/Df3hX0MONNH.jpg" alt="" width="405" height="720" loading="lazy">
-              <span class="ratio">9:16</span>
-              <span class="play" aria-hidden="true"></span>
-            </span>
-            <span class="clip-title">How I made Naruto vs Luffy using AI in Roblox</span>
-          </a>
-          <a class="clip reveal" href="https://www.youtube.com/shorts/ni0lXVSLT34" target="_blank" rel="noopener noreferrer">
-            <span class="clip-frame">
-              <img src="assets/thumbs/ni0lXVSLT34.jpg" alt="" width="405" height="720" loading="lazy">
-              <span class="ratio">9:16</span>
-              <span class="play" aria-hidden="true"></span>
-            </span>
-            <span class="clip-title">AI Built Roger vs Whitebeard in Roblox With Just Prompts</span>
-          </a>
-          <a class="clip reveal" href="https://www.youtube.com/shorts/4istYuV_szo" target="_blank" rel="noopener noreferrer">
-            <span class="clip-frame">
-              <img src="assets/thumbs/4istYuV_szo.jpg" alt="" width="405" height="720" loading="lazy">
-              <span class="ratio">9:16</span>
-              <span class="play" aria-hidden="true"></span>
-            </span>
-            <span class="clip-title">I Asked AI to Turn Me Into Homelander in Roblox</span>
-          </a>
-          <article class="clip reveal slot">
-            <div class="clip-frame">
-              <span class="ratio">9:16</span>
-              <span class="play" aria-hidden="true"></span>
-              <span class="slot-copy">Next scene</span>
-            </div>
-            <span class="clip-title">9:16 slot</span>
+        <div class="filters" id="channel-filters" role="toolbar" aria-label="Filter clips by channel"></div>
+        <p class="channel-meta" id="channel-meta"></p>
+        <div class="reel" id="reel" tabindex="0" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="wins" aria-labelledby="wins-title">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">Latest wins and updates</p>
+          <h2 id="wins-title">What just shipped, and the clips that traveled</h2>
+          <p>View counts below were read from the public YouTube Short on 28 Nov 2026.</p>
+        </div>
+        <div class="win-grid">
+          <article class="win reveal">
+            <p class="eyebrow">MasterClipper</p>
+            <h3>Grow A Garden Roblox New Crafter Seed Hacks</h3>
+            <p class="win-num">27,003 views</p>
+            <p>Public Short page, read 28 Nov 2026.</p>
+            <p><a href="https://www.youtube.com/shorts/e5MdQU4XwX4" rel="noopener noreferrer">Watch the Short</a></p>
+          </article>
+          <article class="win reveal">
+            <p class="eyebrow">MasterClipper</p>
+            <h3>Best Fruit in Grow A Garden</h3>
+            <p class="win-num">22,647 views</p>
+            <p>Public Short page, read 28 Nov 2026.</p>
+            <p><a href="https://www.youtube.com/shorts/VbIsZxEhCsI" rel="noopener noreferrer">Watch the Short</a></p>
+          </article>
+          <article class="win reveal">
+            <p class="eyebrow">New MasterClipper Short</p>
+            <h3>How I made Thor wipe out 1000 aliens on Roblox</h3>
+            <p class="win-num">1,303 views</p>
+            <p>Uploaded 23 Nov 2026. Count read 28 Nov 2026.</p>
+            <p><a href="https://www.youtube.com/shorts/97FHux6xDVA" rel="noopener noreferrer">Watch the Short</a></p>
+          </article>
+          <article class="win reveal">
+            <p class="eyebrow">Studio</p>
+            <h3>BloxAI Clips is open</h3>
+            <p>The studio page is live for Roblox cinematic clips, game promos, and creator moments.</p>
+          </article>
+          <article class="win reveal">
+            <p class="eyebrow">Offer</p>
+            <h3>Roblox Cinematic Footage Pack</h3>
+            <p>24 custom vertical footages, now listed on this page.</p>
+            <p><a href="#offer">See the pack</a></p>
+          </article>
+          <article class="win reveal">
+            <p class="eyebrow">Channels</p>
+            <h3>Daily Stream Cutz, off YouTube too</h3>
+            <p>The same streamer cuts are on <a href="https://www.tiktok.com/@dailystreamcutzz" rel="noopener noreferrer">TikTok @dailystreamcutzz</a> and <a href="https://www.instagram.com/streamercutsdaily" rel="noopener noreferrer">Instagram @streamercutsdaily</a>. The BloxClips Editing Pack is listed with the footage offer.</p>
           </article>
         </div>
       </div>
@@ -307,6 +302,6 @@
     </div>
     <p class="footer-giant" aria-hidden="true"><span>BloxAI</span><span class="us">_</span><span class="cl">Clips</span></p>
   </footer>
-  <script src="script.js?v=20261128a"></script>
+  <script src="script.js?v=20261128b"></script>
 </body>
 </html>

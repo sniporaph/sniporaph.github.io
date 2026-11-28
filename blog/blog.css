@@ -9,8 +9,8 @@
   --purple: #1078fd;
   --violet: #076cf3;
   --gold: #dfa319;
-  --display: Outfit, system-ui, sans-serif;
-  --font: Outfit, system-ui, sans-serif;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --font: "Source Sans 3", "Segoe UI", sans-serif;
   color-scheme: dark;
 }
 
@@ -73,7 +73,7 @@ a { color: inherit; }
 
 .brand img { height: 36px; width: 36px; border-radius: 8px; object-fit: cover; background: #010415; }
 
-.mark { font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; color: #1078fd; font-size: 1.15rem; }
+.mark { font-family: var(--display); font-weight: 400; letter-spacing: 0.04em; color: #1078fd; font-size: 1.35rem; }
 .mark .us { color: #dfa319; }
 .mark .cl { color: #48d036; }
 
@@ -141,8 +141,9 @@ a { color: inherit; }
 .page h1 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  font-size: clamp(3rem, 7vw, 5rem);
   letter-spacing: -0.04em;
   line-height: 1.02;
 }

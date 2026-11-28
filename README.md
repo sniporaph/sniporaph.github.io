@@ -11,7 +11,7 @@ If the site is not on yet:
 3. Select branch **main** and folder **/ (root)**.
 4. Save.
 
-The homepage, styles, and script are static files in the repo root. The blog is generated from `blog/posts/` with `python3 blog/build.py`. Logos and the banner live in `assets/`.
+The homepage, styles, and script are static files in the repo root. The blog is generated from `blog/posts/` with `python3 blog/build.py`. Channel Shorts live in `data/shorts.json` and refresh with `python3 scripts/refresh_shorts.py`. Logos and the banner live in `assets/`.
 
 Contact: sniporaph@gmail.com
 
