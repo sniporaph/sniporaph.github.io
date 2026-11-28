@@ -25,6 +25,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No Shorts changes"
           else
-            git commit -m "Refresh YouTube Shorts from channel feeds"
+            git commit -m "Refresh YouTube Shorts, view counts, and brand tags"
             git push
           fi
