@@ -13,6 +13,6 @@ If the site is not on yet:
 
 The homepage, styles, and script are static files in the repo root. The blog is generated from `blog/posts/` with `python3 blog/build.py`. Channel Shorts live in `data/shorts.json` and refresh with `python3 scripts/refresh_shorts.py`. Logos and the banner live in `assets/`.
 
-Contact: sniporaph@gmail.com
+Book through the Whop and Discord buttons on the homepage. Checkout is on Whop.
 
 `data/channels.json` is kept as source data and is not rendered. The Main YouTube (Collectibles) entry stays anonymous. Do not add a public name, handle, or URL for that channel.
