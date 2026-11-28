@@ -13,6 +13,8 @@ If the site is not on yet:
 
 The homepage, styles, and script are static files in the repo root. The blog is generated from `blog/posts/` with `python3 blog/build.py`. Channel Shorts live in `data/shorts.json` and refresh with `python3 scripts/refresh_shorts.py`. Logos and the banner live in `assets/`.
 
+`scripts/refresh_shorts.py` reads view counts from each channel's public RSS feed (`media:statistics`). Older Shorts that the feed no longer lists are counted from the public Short page. The homepage shows only Shorts with 1,000 or more views, highest first. A Short is tagged `superbullet`, `roautomation`, or `both` when its title or description mentions that brand, and the Superbullet AI x RoAutomation AI tab reads those tags. The daily Refresh Shorts action reruns the script and commits `data/shorts.json`. Titles that state a money figure are left out. View counts are never filled in by hand.
+
 Book through the Whop and Discord buttons on the homepage. Checkout is on Whop.
 
 `data/channels.json` is kept as source data and is not rendered. The Main YouTube (Collectibles) entry stays anonymous. Do not add a public name, handle, or URL for that channel.

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/banner.jpg" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261128c">
+  <link rel="stylesheet" href="styles.css?v=20261128e">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -91,11 +91,19 @@
         <div class="head reveal">
           <p class="eyebrow">The reel</p>
           <h2 id="work-title">Shorts from the channels</h2>
-          <p>Latest public YouTube Shorts, embedded 9:16. Filter by channel. Daily Stream Cutz also posts on <a href="https://www.tiktok.com/@dailystreamcutzz" rel="noopener noreferrer">TikTok @dailystreamcutzz</a> and <a href="https://www.instagram.com/streamercutsdaily" rel="noopener noreferrer">Instagram @streamercutsdaily</a>.</p>
+          <p>Highest-viewed public YouTube Shorts with 1,000 or more views, across every channel. Swipe the reel on a phone. On a desktop, drag it or use the arrows. The Superbullet AI x RoAutomation AI tab lists UGC made for those brands. Daily Stream Cutz also posts on <a href="https://www.tiktok.com/@dailystreamcutzz" rel="noopener noreferrer">TikTok @dailystreamcutzz</a> and <a href="https://www.instagram.com/streamercutsdaily" rel="noopener noreferrer">Instagram @streamercutsdaily</a>.</p>
         </div>
-        <div class="filters" id="channel-filters" role="toolbar" aria-label="Filter clips by channel"></div>
-        <p class="channel-meta" id="channel-meta"></p>
-        <div class="reel" id="reel" tabindex="0" aria-live="polite"></div>
+        <div class="filters" id="channel-filters" role="tablist" aria-label="Clip tabs"></div>
+        <p class="channel-meta" id="channel-meta" aria-live="polite"></p>
+        <div class="reel-wrap">
+          <button class="reel-arrow prev" id="reel-prev" type="button" aria-label="Previous clips" disabled>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="reel" id="reel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Shorts"></div>
+          <button class="reel-arrow next" id="reel-next" type="button" aria-label="Next clips">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -323,6 +331,6 @@
     </div>
     <p class="footer-giant" aria-hidden="true"><span>BloxAI</span><span class="us">_</span><span class="cl">Clips</span></p>
   </footer>
-  <script src="script.js?v=20261128b"></script>
+  <script src="script.js?v=20261128e"></script>
 </body>
 </html>

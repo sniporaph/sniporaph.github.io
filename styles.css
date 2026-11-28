@@ -375,13 +375,52 @@ section { padding: 3.2rem 0; }
   font-weight: 400;
 }
 
+.reel-wrap {
+  position: relative;
+}
+
 .reel {
   display: flex;
   gap: 0.85rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.15rem;
+  overscroll-behavior-x: contain;
   padding: 0.3rem 0.15rem 1rem;
   scrollbar-color: rgba(16, 120, 253, 0.7) transparent;
+  cursor: grab;
+  touch-action: pan-x;
+}
+
+.reel.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.reel-arrow {
+  position: absolute;
+  top: 32%;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(1, 9, 29, 0.88);
+  color: #fff;
+  cursor: pointer;
+}
+
+.reel-arrow.prev { left: -0.35rem; }
+.reel-arrow.next { right: -0.35rem; }
+
+.reel-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .clip {
@@ -403,10 +442,39 @@ section { padding: 3.2rem 0; }
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
+.clip-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+  touch-action: pan-x;
+}
+
 .clip-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.clip-views {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(1, 9, 29, 0.78);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  pointer-events: none;
 }
 
 .ratio {
@@ -421,6 +489,7 @@ section { padding: 3.2rem 0; }
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  pointer-events: none;
 }
 
 .play {
@@ -462,15 +531,46 @@ section { padding: 3.2rem 0; }
 .clip-frame iframe {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   border: 0;
 }
 
+.clip-channel,
+.clip-brand,
+.clip-count {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.clip-count {
+  margin-top: 0.45rem;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.clip-channel {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.clip-brand {
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
-  overflow-x: auto;
   padding-bottom: 0.7rem;
   margin-bottom: 0.4rem;
 }
@@ -492,6 +592,18 @@ section { padding: 3.2rem 0; }
 .filter.is-on {
   background: var(--blue);
   border-color: transparent;
+}
+
+.filter-ugc {
+  flex: 1 1 100%;
+  border-color: rgba(223, 163, 25, 0.75);
+  color: var(--gold);
+}
+
+.filter-ugc.is-on {
+  background: var(--gold);
+  border-color: transparent;
+  color: #1a1203;
 }
 
 .channel-meta {
@@ -825,6 +937,8 @@ footer { padding: 0.5rem 0 0; }
   .steps { grid-template-columns: 1fr 1fr; }
 
   .clip { flex-basis: 230px; }
+
+  .reel-arrow { display: inline-flex; }
 }
 
 @media (min-width: 960px) {
@@ -904,8 +1018,13 @@ footer { padding: 0.5rem 0 0; }
   .links .btn.menu-cta { width: 100%; }
 }
 
+@media (pointer: coarse) {
+  .reel { cursor: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .reel { scroll-behavior: auto; }
   .hero .letterbox:first-child span:first-child::before { animation: none; }
   .js .reveal,
   .js .reveal.in {
