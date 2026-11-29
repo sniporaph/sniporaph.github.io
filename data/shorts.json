@@ -1,6 +1,57 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "min_views": 1000,
+  "feature_title": "Superbullet AI x RoAutomation AI",
+  "sections": [
+    {
+      "id": "superbullet",
+      "title": "Superbullet AI",
+      "brand": "superbullet",
+      "group": "ugc"
+    },
+    {
+      "id": "roautomation",
+      "title": "RoAutomation AI",
+      "brand": "roautomation",
+      "group": "ugc"
+    },
+    {
+      "id": "streamers",
+      "title": "Streamers",
+      "channel_ids": [
+        "daily-stream-cutz",
+        "clipz-masturrz"
+      ]
+    },
+    {
+      "id": "podcasts",
+      "title": "Podcasts",
+      "channel_ids": [
+        "podcast-masters"
+      ]
+    },
+    {
+      "id": "movies",
+      "title": "Movies & Gaming",
+      "channel_ids": [
+        "box-office-clips"
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Business",
+      "channel_ids": [
+        "cashcutz"
+      ]
+    },
+    {
+      "id": "grail",
+      "title": "Grail Quest PH",
+      "channel_ids": [
+        "grail-quest-ph"
+      ]
+    }
+  ],
   "channels": [
     {
       "id": "masterclipper",
@@ -15,28 +66,28 @@
           "id": "MW4xhPnW6qs",
           "title": "How I made angry Luffy and hit Lucci flying in Roblox🔥 #gaming",
           "published": "2026-11-23",
-          "views": 15393,
+          "views": 15465,
           "brand": "superbullet"
         },
         {
           "id": "ims8j4sQmnA",
           "title": "How I made Zoro vs Lucci on Roblox🔥#robloxdev",
           "published": "2026-11-24",
-          "views": 4376,
+          "views": 4425,
           "brand": "roautomation"
         },
         {
           "id": "uXkbjHjYV-o",
           "title": "How I made Luffy vs Kizaru on Roblox with AI #gaming",
           "published": "2026-11-20",
-          "views": 3922,
+          "views": 3938,
           "brand": "superbullet"
         },
         {
           "id": "GL7z_JtZbL0",
           "title": "How I made Angry Zoro vs King and sliced him in half on Roblox #robloxdev",
           "published": "2026-11-26",
-          "views": 1811,
+          "views": 1955,
           "brand": "roautomation"
         },
         {
@@ -54,6 +105,13 @@
           "brand": "superbullet"
         },
         {
+          "id": "g_RMdGzgRwg",
+          "title": "How I made angry Minato and Rasengan'd Obito in Roblox ⚡ #gaming",
+          "published": "2026-11-25",
+          "views": 1425,
+          "brand": "roautomation"
+        },
+        {
           "id": "4istYuV_szo",
           "title": "I Asked AI to Turn Me Into Homelander in Roblox 😈 #shorts",
           "published": "2026-11-16",
@@ -64,21 +122,28 @@
           "id": "S2gTmDp09i0",
           "title": "How I made Naruto vs Luffy using AI in Roblox #shorts",
           "published": "2026-11-17",
-          "views": 1345,
+          "views": 1347,
           "brand": "superbullet"
+        },
+        {
+          "id": "JSUDuY1AaZo",
+          "title": "How I made Blue Goku destroy the planet and Red Goku punch his energy ball in Roblox 🔥 #gaming",
+          "published": "2026-11-28",
+          "views": 1329,
+          "brand": "roautomation"
         },
         {
           "id": "97FHux6xDVA",
           "title": "How I made Thor wipe out 1000 aliens on Roblox ⚡ #gaming",
           "published": "2026-11-23",
-          "views": 1303,
+          "views": 1307,
           "brand": "superbullet"
         },
         {
           "id": "7pSJt21f1r8",
           "title": "I Asked AI to Turn Me Into God Vegeta in Roblox 😤 #shorts",
           "published": "2026-11-17",
-          "views": 1299,
+          "views": 1300,
           "brand": "superbullet"
         },
         {
@@ -92,7 +157,7 @@
           "id": "lJY3-pYoRwM",
           "title": "Making Garp’s Galaxy Impact in Roblox 💥 Made with Superbullet AI #roblox",
           "published": "2026-11-18",
-          "views": 1249,
+          "views": 1253,
           "brand": "superbullet"
         },
         {
@@ -103,17 +168,17 @@
           "brand": "superbullet"
         },
         {
-          "id": "g_RMdGzgRwg",
-          "title": "How I made angry Minato and Rasengan'd Obito in Roblox ⚡ #gaming",
-          "published": "2026-11-25",
-          "views": 1206,
-          "brand": "roautomation"
-        },
-        {
           "id": "fEi8tp52qhw",
           "title": "How I made Angry Thor wipe an alien army and still lose to Chill Doc Doom in Roblox #doomsday",
           "published": "2026-11-25",
-          "views": 1174,
+          "views": 1179,
+          "brand": "roautomation"
+        },
+        {
+          "id": "6dpv2AR7jvA",
+          "title": "How I made MOD laughing Luffy go giant and Bajrang Gun'd Kaido in Roblox 🔥 #robloxmod",
+          "published": "2026-11-27",
+          "views": 1168,
           "brand": "roautomation"
         },
         {
@@ -122,13 +187,6 @@
           "published": "2026-11-19",
           "views": 1166,
           "brand": "superbullet"
-        },
-        {
-          "id": "6dpv2AR7jvA",
-          "title": "How I made MOD laughing Luffy go giant and Bajrang Gun'd Kaido in Roblox 🔥 #robloxmod",
-          "published": "2026-11-27",
-          "views": 1160,
-          "brand": "roautomation"
         },
         {
           "id": "8NIac6HZeRM",
@@ -141,21 +199,21 @@
           "id": "yjYyH340Ka8",
           "title": "How I made angry Might Guy turns him into Night Guy vs Madara in Roblox 🔥 #gaming",
           "published": "2026-11-25",
-          "views": 1063,
+          "views": 1066,
           "brand": "roautomation"
         },
         {
           "id": "8PJVE84SIoQ",
           "title": "How I made \"Nothing Happened\" Zoro survive Kuma's pain in Roblox 🩸 #robloxdev",
           "published": "2026-11-27",
-          "views": 962,
+          "views": 1052,
           "brand": "roautomation"
         },
         {
-          "id": "JSUDuY1AaZo",
-          "title": "How I made Blue Goku destroy the planet and Red Goku punch his energy ball in Roblox 🔥 #gaming",
-          "published": "2026-11-28",
-          "views": 374,
+          "id": "l72ygGYt48k",
+          "title": "How I made Broly vs God Goku fight into the galaxy in Roblox 💥",
+          "published": "2026-11-29",
+          "views": 416,
           "brand": "roautomation"
         },
         {
@@ -176,6 +234,20 @@
       "niche": "Roblox",
       "socials": [],
       "videos": [
+        {
+          "id": "bFOgL6b1CAQ",
+          "title": "How I made one typo start a huss huss kid apocalypse in Roblox 💀",
+          "published": "2026-11-28",
+          "views": 1626,
+          "brand": "roautomation"
+        },
+        {
+          "id": "-auoBXj3HSc",
+          "title": "How I made Angry Zoro snap on the huss huss kid in Roblox 💀 #gaming",
+          "published": "2026-11-28",
+          "views": 1360,
+          "brand": "roautomation"
+        },
         {
           "id": "1AQqg2wiMfE",
           "title": "Peak Zoro Annoyed by Huss Huss Huss Kid Sanji #roblox",
@@ -199,6 +271,12 @@
           "title": "They Really Got 3 Michael Jacksons 🕺 #shorts",
           "published": "2026-11-11",
           "views": 2338
+        },
+        {
+          "id": "TQANr6pHCQE",
+          "title": "Nobody told me Emma Roberts was a card collector 😱 She just pulled Leia",
+          "published": "2026-11-28",
+          "views": 1378
         },
         {
           "id": "dTqtVKh0tw8",
@@ -228,19 +306,13 @@
           "id": "bOOnr6JK8zU",
           "title": "Nobody told me Emma Roberts was a card collector 😱 #summerbreaks",
           "published": "2026-11-25",
-          "views": 1039
+          "views": 1038
         },
         {
           "id": "hXHc-sEr2ps",
           "title": "Ishowspeed played zelda and got mutilated by a chicken💀 #ishowspeed",
           "published": "2026-11-06",
           "views": 602
-        },
-        {
-          "id": "TQANr6pHCQE",
-          "title": "Nobody told me Emma Roberts was a card collector 😱 She just pulled Leia",
-          "published": "2026-11-28",
-          "views": 422
         },
         {
           "id": "0u8mYUbXaSg",
@@ -276,7 +348,7 @@
           "id": "hD6H1RAJzYk",
           "title": "Watch Emma Roberts rip cards live on Fanatics 🔥 #summerbreaks",
           "published": "2026-11-27",
-          "views": 1
+          "views": 5
         }
       ]
     },
@@ -387,7 +459,7 @@
           "id": "ygCkBgmVy84",
           "title": "Jamal Said the Code Word and IShowSpeed Lost It 😭 #shorts",
           "published": "2026-11-16",
-          "views": 1384
+          "views": 1386
         },
         {
           "id": "gxjsuoHPZ_w",
@@ -444,6 +516,12 @@
           "views": 616
         },
         {
+          "id": "dnWLOv5AgjE",
+          "title": "It only took one scooter to ruin his Lamborghini 💀 #mrbeast #mrbeastpartner",
+          "published": "2026-11-28",
+          "views": 412
+        },
+        {
           "id": "SDOToouDGcE",
           "title": "Speed Got the World Cup Final Call Mid Poop | #ishowspeed #worldcup #worldcupfinal #funny #shorts",
           "published": "2026-11-17",
@@ -464,7 +542,7 @@
           "id": "gyf5NLfwivE",
           "title": "Why Buffett's Smarter Friend Made Less Money | Alex Hormozi #shorts",
           "published": "2026-11-11",
-          "views": 1165
+          "views": 1168
         },
         {
           "id": "IEEHx7rt9DE",
@@ -541,13 +619,13 @@
           "id": "1fgOUPnD4Ys",
           "title": "This Navy Pilot Fought Soviet MiGs and Kept It Secret for 50 Years 🇺🇸 #shorts",
           "published": "2026-11-11",
-          "views": 1484
+          "views": 1486
         },
         {
           "id": "trMcV8oJzXw",
           "title": "Huberman's Hot vs Cold Shower Trick 🚿",
           "published": "2026-11-20",
-          "views": 1474
+          "views": 1477
         },
         {
           "id": "_egDEjIkvQk",
@@ -565,7 +643,7 @@
           "id": "j5naXMOMXCo",
           "title": "His Jet Came Back With 263 Holes After the Longest Dogfight in US History 🇺🇸 #shorts",
           "published": "2026-11-19",
-          "views": 1394
+          "views": 1397
         },
         {
           "id": "bEjwLlUYBrU",
@@ -577,7 +655,7 @@
           "id": "dHg-LttzPRg",
           "title": "How Nick Saban's Grandma Got Him to Church ☂️😂 | Theo Von #shorts",
           "published": "2026-11-18",
-          "views": 1356
+          "views": 1358
         },
         {
           "id": "G1kEXiNcBC8",
@@ -595,7 +673,7 @@
           "id": "ftI1fsGoLE0",
           "title": "Theo Von Explains Why Nobody Understands Louisiana Accents 😂 #shorts",
           "published": "2026-11-16",
-          "views": 1292
+          "views": 1297
         },
         {
           "id": "SjzgCT4W31Q",
@@ -619,7 +697,7 @@
           "id": "P_ottdfWP0k",
           "title": "Average Agencies Won't Survive This AI Gap 💀",
           "published": "2026-11-24",
-          "views": 240
+          "views": 244
         }
       ]
     },
@@ -636,7 +714,7 @@
           "id": "UFEXRzEkKl4",
           "title": "KAI CENAT IS SHOCKED AFTER RAYASIANBOY FAILS THE EASIEST QUIZ! 😂💀",
           "published": "2026-11-24",
-          "views": 28896
+          "views": 29018
         },
         {
           "id": "UcwX782PX_k",
@@ -660,7 +738,7 @@
           "id": "gIjahNdM8JM",
           "title": "JASON & LUCIA UNLEASH CHAOS IN GTA 6! 🔥 The Ultimate Duo!",
           "published": "2026-11-16",
-          "views": 675
+          "views": 676
         },
         {
           "id": "OKkykJoUHPs",
@@ -674,57 +752,6 @@
           "published": "2026-11-27",
           "views": 0
         }
-      ]
-    }
-  ],
-  "feature_title": "Superbullet AI x RoAutomation AI",
-  "sections": [
-    {
-      "id": "superbullet",
-      "title": "Superbullet AI",
-      "brand": "superbullet",
-      "group": "ugc"
-    },
-    {
-      "id": "roautomation",
-      "title": "RoAutomation AI",
-      "brand": "roautomation",
-      "group": "ugc"
-    },
-    {
-      "id": "streamers",
-      "title": "Streamers",
-      "channel_ids": [
-        "daily-stream-cutz",
-        "clipz-masturrz"
-      ]
-    },
-    {
-      "id": "podcasts",
-      "title": "Podcasts",
-      "channel_ids": [
-        "podcast-masters"
-      ]
-    },
-    {
-      "id": "movies",
-      "title": "Movies & Gaming",
-      "channel_ids": [
-        "box-office-clips"
-      ]
-    },
-    {
-      "id": "business",
-      "title": "Business",
-      "channel_ids": [
-        "cashcutz"
-      ]
-    },
-    {
-      "id": "grail",
-      "title": "Grail Quest PH",
-      "channel_ids": [
-        "grail-quest-ph"
       ]
     }
   ]
